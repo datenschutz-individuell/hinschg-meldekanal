@@ -13,7 +13,7 @@ PHP_FPM_DIENST=${PHP_FPM_DIENST:-php-fpm}         # systemd unit of PHP-FPM
 # integrity baseline, e.g. "/path/to/tool record"; skipped if empty or not executable.
 INTEGRITY_RECORD=${INTEGRITY_RECORD:-}
 
-CORE_TEILE="common index.php datenschutz.php sitemap.php melden bearbeiten registrieren passwort team"
+CORE_TEILE="common index.php datenschutz.php sitemap.php robots.php melden bearbeiten registrieren passwort team"
 
 # Deploy repo code to _core, plus the nginx parts of all portals (language prefix, rate limiting);
 # reload php-fpm, otherwise opcache serves stale included templates.

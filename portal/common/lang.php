@@ -148,11 +148,30 @@ function sprachumschalter(): string {
 }
 
 
-// <link rel="alternate"> for search engines. header.php sets the Vary header before the first output.
-function sprach_kopf(): string {
-    if (count(sprachen()) < 2) return "";
-    $pfad = pfad_zerlegen()[1]; $html = "";
-    foreach (sprachen() as $l) $html .= '    <link rel="alternate" hreflang="'.$l.'" href="'.htmlspecialchars(lang_url($l, $pfad)).'">'."\n";
-    return $html;
+// Absolute address of a page for search engines: with one language without prefix, else always with
+// (the bare path follows the browser language, so it is no stable address); index.php counts as its folder.
+function seiten_url(string $l, string $pfad): string {
+    $pfad = preg_replace('#(^|/)index\.php$#', '$1', $pfad);
+    return "https://" . setting("Domain") . (count(sprachen()) > 1 ? lang_url($l, $pfad) : $pfad);
 }
 
+
+// hreflang alternates incl. x-default (= German) of one path, for <head> and sitemap.xml.
+function sprach_alternativen(string $pfad): array {
+    if (count(sprachen()) < 2) return [];
+    $alt = [];
+    foreach (sprachen() as $l) $alt[$l] = seiten_url($l, $pfad);
+    return $alt + ["x-default" => $alt[STANDARDSPRACHE]];
+}
+
+
+// <head> lines for search engines: canonical without query, alternates; languages under review stay out of the index.
+// header.php sets the Vary header before the first output.
+function sprach_kopf(): string {
+    if (http_response_code() >= 400) return "";   // error pages: no address to name
+    [$praefix, $pfad] = pfad_zerlegen();
+    if ($praefix && !in_array($praefix, sprachen())) return '    <meta name="robots" content="noindex">'."\n";
+    $html = '    <link rel="canonical" href="'.htmlspecialchars(seiten_url(lang(), $pfad)).'">'."\n";
+    foreach (sprach_alternativen($pfad) as $l => $u) $html .= '    <link rel="alternate" hreflang="'.$l.'" href="'.htmlspecialchars($u).'">'."\n";
+    return $html;
+}
