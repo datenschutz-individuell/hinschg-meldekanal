@@ -170,7 +170,9 @@ function sprach_alternativen(string $pfad): array {
 function sprach_kopf(): string {
     if (http_response_code() >= 400) return "";   // error pages: no address to name
     [$praefix, $pfad] = pfad_zerlegen();
-    if ($praefix && !in_array($praefix, sprachen())) return '    <meta name="robots" content="noindex">'."\n";
+    // Only the public pages go into the index; team, case, registration and password pages stay out
+    $oeffentlich = preg_match('#^/(melden/?|datenschutz\.php)?$#', preg_replace('#(^|/)index\.php$#', '$1', $pfad));
+    if (!$oeffentlich || ($praefix && !in_array($praefix, sprachen()))) return '    <meta name="robots" content="noindex">'."\n";
     $html = '    <link rel="canonical" href="'.htmlspecialchars(seiten_url(lang(), $pfad)).'">'."\n";
     foreach (sprach_alternativen($pfad) as $l => $u) $html .= '    <link rel="alternate" hreflang="'.$l.'" href="'.htmlspecialchars($u).'">'."\n";
     return $html;
