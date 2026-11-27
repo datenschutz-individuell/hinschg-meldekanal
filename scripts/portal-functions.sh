@@ -25,6 +25,14 @@ function core_einspielen() {
   # Deadline watcher with the same deadline logic as the team page; root-owned since it may also run as root
   ensured sudo install -D -m 644 -o root -g root "$www_project_template/portal/common/deadlines.php" /usr/local/lib/hinweise-deadlines/deadlines.php
   ensured sudo install -m 755 -o root -g root "$www_project_template/scripts/deadlines.php" /usr/local/bin/hinweise-deadlines
+  # The nginx parts apply to every portal: give all of them new code parts too, not only those named in this run
+  local common teil
+  while read -r common; do
+    for teil in $CORE_TEILE; do
+      sudo [ -e "${common%/common}/$teil" ] || sudo [ -L "${common%/common}/$teil" ] || ensured sudo ln -sn "../../_core/$teil" "${common%/common}/$teil"
+      ensured sudo chown -h --reference="$common" "${common%/common}/$teil"
+    done
+  done < <(sudo find "$www_folder" -mindepth 3 -maxdepth 3 -path '*/portal/common' -type l)
   ensured sudo nginx -t
   ensured sudo systemctl reload nginx "$PHP_FPM_DIENST"
   integritaet_festhalten "$www_folder/_core" "$NGINX_DIR"/hinweise-{language,throttle,errors}.conf \
