@@ -30,7 +30,7 @@ function core_einspielen() {
   while read -r common; do
     for teil in $CORE_TEILE; do
       sudo [ -e "${common%/common}/$teil" ] || sudo [ -L "${common%/common}/$teil" ] || ensured sudo ln -sn "../../_core/$teil" "${common%/common}/$teil"
-      ensured sudo chown -h --reference="$common" "${common%/common}/$teil"
+      ensured sudo chown -h --reference="${common%/common}" "${common%/common}/$teil"   # the folder: chown dereferences a link
     done
   done < <(sudo find "$www_folder" -mindepth 3 -maxdepth 3 -path '*/portal/common' -type l)
   ensured sudo nginx -t

@@ -168,7 +168,7 @@ function sprach_alternativen(string $pfad): array {
 // <head> lines for search engines: canonical without query, alternates; languages under review stay out of the index.
 // header.php sets the Vary header before the first output.
 function sprach_kopf(): string {
-    if (!empty($GLOBALS["fehlerseite"])) return "";   // error pages: no address to name
+    if (!empty($GLOBALS["fehlerseite"])) return '    <meta name="robots" content="noindex">'."\n";   // error pages: no address, also when called directly (200)
     [$praefix, $pfad] = pfad_zerlegen();
     // Only the public pages go into the index; team, case, registration and password pages stay out
     $oeffentlich = preg_match('#^/(melden/?|datenschutz\.php)?$#', preg_replace('#(^|/)index\.php$#', '$1', $pfad));
