@@ -7,6 +7,7 @@
 // nginx keeps the original status; the language comes from the original URI as everywhere.
 include_once(__DIR__."/helper.php");
 $code = (int)($_GET["code"] ?? 404);
+if ($code >= 400 && $code < 600) http_response_code($code);   // also when called directly; header.php reads it
 $art = in_array($code, [401, 403, 404]) ? $code : "allgemein";
 if ($code === 401) $logo_ziel = url("/");   // otherwise the logo under /team would lead back into the login dialog
 include_once(__DIR__."/header.php");
