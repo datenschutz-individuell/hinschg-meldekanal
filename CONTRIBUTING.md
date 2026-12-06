@@ -8,7 +8,7 @@ Größere Änderungen bitte erst als [Issue](https://github.com/datenschutz-indi
 
 ## Entwicklung
 
-Aufbau, Installation und Tests stehen in der [README](README.md), Verfahren und Risiken der Verschlüsselung in [SECURITY.md](SECURITY.md).
+Aufbau, Installation und Tests stehen in der [README](README.md), Verfahren und Risiken der Verschlüsselung in [SECURITY.md](SECURITY.md). Beiträge mit KI-Werkzeugen folgen zusätzlich der [KI-Richtlinie](AI_POLICY.md).
 
 ### Code
 
