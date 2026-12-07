@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Ova je prijava već poslana pa nije ponovno spremljena.",
     "warnung_titel"      => "Pažnja",
     "spam_abgelehnt"     => "Vaša prijava još nije spremljena. Provjerite svoje podatke i ponovno pošaljite obrazac.",
+    "spam_zu_schnell"    => 'Vaši podatci još nisu spremljeni. Pričekajte %d sekundi i zatim ponovno pošaljite obrazac.',
     "spam_drossel"       => 'U posljednjih 15 minuta već su zaprimljene 3 prijave. Ostavite ovu stranicu otvorenom i ponovno pošaljite obrazac za 15 minuta. Ako ni tada ne uspije, obratite se izravno tvrtki %1$s – podatci za kontakt nalaze se u <a href="%2$s">impresumu</a>.',
     "wert:optional"      => "neobvezno",
     "wert:erforderlich"  => "obvezno",

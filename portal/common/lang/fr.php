@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Ce signalement a déjà été transmis ; il n'a donc pas été enregistré une seconde fois.",
     "warnung_titel"      => "Attention",
     "spam_abgelehnt"     => "Votre signalement n'a pas encore été enregistré. Veuillez vérifier vos informations et renvoyer le formulaire.",
+    "spam_zu_schnell"    => "Vos informations n'ont pas encore été enregistrées. Veuillez patienter %d secondes, puis renvoyer le formulaire.",
     "spam_drossel"       => '3 signalements ont déjà été reçus au cours des 15 dernières minutes. Veuillez garder cette page ouverte et renvoyer le formulaire dans 15 minutes. Si cela ne fonctionne toujours pas, veuillez contacter directement %1$s – les coordonnées figurent dans les <a href="%2$s">mentions légales</a>.',
     "wert:optional"      => "facultatif",
     "wert:erforderlich"  => "obligatoire",

@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Toto oznámení už bylo odesláno, proto nebylo znovu uloženo.",
     "warnung_titel"      => "Pozor",
     "spam_abgelehnt"     => "Vaše oznámení zatím nebylo uloženo. Zkontrolujte prosím své údaje a odešlete formulář znovu.",
+    "spam_zu_schnell"    => 'Vaše údaje zatím nebyly uloženy. Počkejte prosím %d sekund a pak formulář odešlete znovu.',
     "spam_drossel"       => 'Za posledních 15 minut již byla přijata 3 oznámení. Ponechte prosím tuto stránku otevřenou a odešlete formulář znovu za 15 minut. Pokud to ani pak nepůjde, obraťte se prosím přímo na %1$s – kontaktní údaje najdete v <a href="%2$s">tiráži</a>.',
     "wert:optional"      => "nepovinné",
     "wert:erforderlich"  => "povinné",

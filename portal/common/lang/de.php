@@ -53,6 +53,7 @@ return [
     "neu_doppelt"        => 'Diese Meldung ist schon gespeichert.',
     "warnung_titel"      => "Achtung",
     "spam_abgelehnt"     => 'Ihre Meldung ist noch nicht gespeichert. Bitte prüfen Sie Ihre Angaben und senden Sie noch einmal.',
+    "spam_zu_schnell"    => 'Ihre Angaben sind noch nicht gespeichert. Bitte warten Sie %d Sekunden und senden Sie dann noch einmal.',
     "spam_drossel"       => 'Es sind gerade viele Meldungen eingegangen. Bitte lassen Sie diese Seite offen und senden Sie in 15 Minuten noch einmal. Klappt es dann nicht, wenden Sie sich an %1$s. Die Kontaktdaten stehen im <a href="%2$s">Impressum</a>.',
     "wert:optional"      => "optional",
     "wert:erforderlich"  => "erforderlich",

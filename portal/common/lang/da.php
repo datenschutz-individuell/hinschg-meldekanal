@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Denne indberetning er allerede sendt og er derfor ikke gemt igen.",
     "warnung_titel"      => "Bemærk",
     "spam_abgelehnt"     => "Din indberetning er endnu ikke gemt. Kontrollér dine oplysninger, og send formularen igen.",
+    "spam_zu_schnell"    => 'Dine oplysninger er endnu ikke gemt. Vent %d sekunder, og send derefter formularen igen.',
     "spam_drossel"       => 'Der er allerede modtaget 3 indberetninger inden for de seneste 15 minutter. Lad denne side være åben, og send formularen igen om 15 minutter. Hvis det heller ikke lykkes da, så kontakt venligst %1$s direkte – kontaktoplysningerne står i <a href="%2$s">kolofonen</a>.',
     "wert:optional"      => "valgfrit",
     "wert:erforderlich"  => "skal udfyldes",

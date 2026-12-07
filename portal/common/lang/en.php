@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "This report has already been submitted, so it was not saved again.",
     "warnung_titel"      => "Attention",
     "spam_abgelehnt"     => "Your report has not been saved yet. Please check your details and submit the form again.",
+    "spam_zu_schnell"    => 'Your details have not been saved yet. Please wait %d seconds and then submit again.',
     "spam_drossel"       => '3 reports have already been received in the last 15 minutes. Please keep this page open and submit the form again in 15 minutes. If that does not work either, please contact %1$s directly – the contact details are in the <a href="%2$s">legal notice</a>.',
     "wert:optional"      => "optional",
     "wert:erforderlich"  => "required",

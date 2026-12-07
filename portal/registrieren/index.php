@@ -103,7 +103,8 @@ else {
     $login_email = $_POST["login_email"] ?? $_GET["login_email"] ?? "";
     if (!is_string($login_email) || (!isset($fehler) && !adresse_ok($login_email))) $login_email = "";
     if($login_email!="") { $focus_em=""; $focus_pw=" autofocus"; } else { $focus_em=" autofocus"; $focus_pw=""; }
-    if (!empty($fehler)) echo warnkasten(t(str_starts_with($fehler, "spam_") ? "reg_f_spam" : $fehler));
+    if (!empty($fehler)) echo warnkasten($fehler === "spam_zu_schnell" ? t("spam_zu_schnell", SPAM_MIN_SEKUNDEN)
+        : t(str_starts_with($fehler, "spam_") ? "reg_f_spam" : $fehler));
     // Too fast from our own form: keep the password so a generated one stays valid; never for other rejections
     $pw_behalten = ($fehler ?? "") === "spam_zu_schnell" && gleiche_herkunft() && is_string($_POST["login_pw"] ?? null);
     ?>

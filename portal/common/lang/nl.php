@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Deze melding is al ingediend en is daarom niet opnieuw opgeslagen.",
     "warnung_titel"      => "Let op",
     "spam_abgelehnt"     => "Uw melding is nog niet opgeslagen. Controleer uw gegevens en verstuur het formulier opnieuw.",
+    "spam_zu_schnell"    => 'Uw gegevens zijn nog niet opgeslagen. Wacht %d seconden en verstuur het formulier daarna opnieuw.',
     "spam_drossel"       => 'In de afgelopen 15 minuten zijn al 3 meldingen binnengekomen. Laat deze pagina open en verstuur het formulier over 15 minuten opnieuw. Lukt het dan nog steeds niet, neem dan rechtstreeks contact op met %1$s – de contactgegevens staan in het <a href="%2$s">colofon</a>.',
     "wert:optional"      => "optioneel",
     "wert:erforderlich"  => "verplicht",
