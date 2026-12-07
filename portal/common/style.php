@@ -143,11 +143,15 @@ form.label-links + *, #webauthn-meldung:not(:empty) { margin-top:1rem; }   /* no
 form.label-links .anm-art { margin:0 0 1rem; font-weight:600; }
 form.label-links .anm-art + button { margin-top:0; }
 .anm-oder { text-align:center; margin:0.75rem 0; color:var(--farbe-text-leise); }
-form.label-links label { display:flex; align-items:flex-start; gap:1rem; width:100%; margin-top:1.25rem; }   /* same as to the button */
+form.label-links label { display:flex; align-items:flex-start; gap:1rem; width:100%; margin-top:1.25rem; }   /* side by side: same as to the button */
 form.label-links label:has([onkeyup]) + label { margin-top:1.75rem; }   /* room for the .hinweis-eingabe counter below */
 form.label-links label:first-of-type { margin-top:0; }
 form.label-links label > :first-child { flex:0 0 32%; padding-top:0.6rem; font-weight:600; }
 form.label-links label > :nth-child(2) { flex:1 1 auto; min-width:0; }
+@media (min-width:601px) {   /* a label that wraps stays centred on its one-line field instead of hanging below it */
+    form.label-links label:has(> :is(input, select):nth-child(2)) { align-items:center; }
+    form.label-links label:has(> :is(input, select):nth-child(2)) > :first-child { padding-top:0; }
+}
 form.label-links label.breit { flex-direction:column; gap:0.35rem; }   /* description: full width instead of right column */
 form.label-links label.breit > * { flex:none; width:100%; }
 form.label-links label.breit > :first-child { padding-top:0; }
@@ -388,7 +392,9 @@ details.sprachmenue li a { display:block; padding:0.3rem 0.9rem; white-space:now
     .logo { max-width:160px; max-height:44px; }
     .label-rechts { width:100%!important; float:none!important; }
     form.label-links { padding:1rem calc(var(--rand) - 3px); }   /* 2px margin + 1px border */
-    form.label-links label { flex-direction:column; gap:0.35rem; }
+    /* Stacked, the label's line spacing widens the gap above it: less there, more before the button */
+    form.label-links label { flex-direction:column; gap:0.35rem; margin-top:1rem; }
+    form.label-links button, form.label-links .knopfpaar { margin-top:1.5rem; }
     form.label-links label > :first-child { flex:none; padding-top:0; }
     form.label-links label > :nth-child(2) { width:100%; }
     .meldung-container > :nth-child(3n + 2), .meldung-container > :nth-child(3n + 3) { width:100%; padding:0.5rem calc(var(--rand) - 3px); }
