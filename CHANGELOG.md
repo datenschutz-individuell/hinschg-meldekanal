@@ -13,7 +13,7 @@ Ziel: Semantic Versioning nach https://semver.org/
 - Mehrsprachig: Startseite, Datenschutzhinweise und Meldeformular auf Englisch und weiteren Sprachen; Wahl über Browser-Sprache oder `/xx/` im Pfad, ohne Cookie
 - Datenschutzhinweise überarbeitet (Speicherdauer, Sicherungen, Benachrichtigungen, Rechte vollständig, Rechtsgrundlagen in Worten, externe Meldestellen); Begriffe des HinSchG
 - Sicherheit: Team-Seite ohne Anmeldung gesperrt (nginx-Vorlage und Code); Token-Ungültigmachen nur durch die meldende Person; Ausgaben escaped; Fehlerprotokoll ohne Client-IP (nginx-logfilter)
-- Schutz vor Bot-Meldungen ohne CAPTCHA und ohne gespeicherte IP: Drosselung je IP in nginx, Zeit-Token und Honeypot im Formular, höchstens 3 neue Meldungen je Portal in 15 Minuten; abgelehnte Eingaben bleiben im Formular
+- Schutz vor Bot-Meldungen ohne CAPTCHA und ohne gespeicherte IP: Drosselung je IP in nginx, Zeit-Token (Absenden frühestens 20 Sekunden nach dem Aufruf) und Honeypot im Formular, höchstens 3 neue Meldungen je Portal in 15 Minuten; abgelehnte Eingaben bleiben im Formular
 - Ein Code für alle Portale (`_core`); Kundentexte als Felder in `settings.json`
 - Datenschutzhinweise zeigen bei Pflichtangaben (`Level: erforderlich`) den passenden Absatz
 - Neue Gestaltung: responsiv, hell/dunkel, Formulare und Nachrichtenverlauf als Karten; Farben je Kunde (style.css, Farbton), Silbentrennung ohne Trennung von Eigennamen

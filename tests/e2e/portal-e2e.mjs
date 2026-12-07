@@ -98,7 +98,7 @@ async function mail(an, muster) {
     return null;
 }
 const plus = tag => KONTO.replace("@", `+${tag}-${randomBytes(3).toString("hex")}@`);
-const FORMULAR_WARTEN = 5500;   // time token: SPAM_MIN_SEKUNDEN + 0.5 s
+const FORMULAR_WARTEN = 20500;   // time token: SPAM_MIN_SEKUNDEN + 0.5 s
 
 async function totpEingeben(code) { await page.fill("input[name=code]", code); await absenden(page, "form button[type=submit]:not([name])"); }
 

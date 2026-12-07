@@ -10,7 +10,7 @@
 //   Cap:          at most OBERGRENZE new reports per portal in FENSTER_SEKUNDEN
 // Per-IP throttling is done by nginx (scripts/hinweise-throttle.conf, zone in scripts/hinweise-throttle-zone.conf).
 
-const SPAM_MIN_SEKUNDEN = 5;
+const SPAM_MIN_SEKUNDEN = 20;   // bots got through after 6 s; a person needs longer for the form
 const SPAM_MAX_SEKUNDEN = 86400;
 const SPAM_OBERGRENZE = 3;
 const SPAM_FENSTER_SEKUNDEN = 15 * 60;

@@ -128,7 +128,7 @@ Mit `"Anmeldung": "portal"` in der `settings.json` eines Portals meldet sich das
 Das Portal kommt ohne CAPTCHA aus und speichert keine IP-Adressen; die Anonymität meldender Personen bleibt gewahrt.
 
 - **Drosselung im Webserver:** drei Meldungen sofort, danach eine je 30 Sekunden, IPv6 je /64, sonst 429 mit `common/too-many.html`. `scripts/hinweise-throttle-zone.conf` und `scripts/hinweise-allow.conf` gehören einmal in den http-Kontext, `scripts/hinweise-throttle.conf` in jedes Portal. Die IP liegt dabei nur im Arbeitsspeicher; `limit_req_log_level warn` hält sie aus dem Fehlerprotokoll.
-- **Zeit-Token** (`common/spam-protection.php`): ein signierter Zeitstempel im Formular, gültig frühestens 5 Sekunden und spätestens 24 Stunden nach dem Aufruf. Den Schlüssel `<kunde>/.form-key` legt PHP selbst an.
+- **Zeit-Token** (`common/spam-protection.php`): ein signierter Zeitstempel im Formular, gültig frühestens 20 Sekunden und spätestens 24 Stunden nach dem Aufruf. Den Schlüssel `<kunde>/.form-key` legt PHP selbst an.
 - **Köderfeld:** ein verstecktes Feld `kontrollfeld`, das nur Bots ausfüllen.
 - **Obergrenze:** höchstens drei neue Meldungen je Portal in 15 Minuten. Wer darüber liegt, erfährt das und wird gebeten, es später erneut zu versuchen oder sich über das Impressum an die Organisation zu wenden. Zählen und Anlegen laufen unter einer Sperre (`<kunde>/.report-lock`).
 - Abgelehnte Eingaben bleiben im Formular stehen, mit ihrem Zeit-Token: Die Wartezeit beginnt nicht neu.
