@@ -18,7 +18,7 @@ Wolli Ruf hat CSS beigesteuert und die Darstellung auf Mobilgeräten getestet. B
 
 ## KI-Einsatz
 
-Aufbau und Grundfunktionen des Portals sind ohne KI entstanden. Seitdem entstehen Erweiterungen und Verbesserungen mit KI-Unterstützung. Bevor eine Änderung ins Repository kommt, sieht sie sich ein Mensch an.
+Aufbau und Grundfunktionen des Portals sind ohne KI entstanden. Seitdem entstehen Erweiterungen und Verbesserungen mit KI-Unterstützung. Bevor eine Änderung ins Repository kommt, sieht sie sich ein Mensch an. Commits mit KI-Anteil tragen einen `Assisted-by`-Trailer, siehe [KI-Richtlinie](AI_POLICY.md); Commits vom 20. bis 27.11.2026 nennen Claude stattdessen als `Co-Authored-By`.
 
 ---
 
