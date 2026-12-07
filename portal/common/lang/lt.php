@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Šis pranešimas jau pateiktas, todėl jis nebuvo išsaugotas dar kartą.",
     "warnung_titel"      => "Dėmesio",
     "spam_abgelehnt"     => "Jūsų pranešimas dar neišsaugotas. Patikrinkite savo duomenis ir pateikite formą dar kartą.",
+    "spam_zu_schnell"    => 'Jūsų duomenys dar neišsaugoti. Palaukite %d sekundžių ir pateikite formą dar kartą.',
     "spam_drossel"       => 'Per pastarąsias 15 minučių jau gauti 3 pranešimai. Palikite šį puslapį atidarytą ir po 15 minučių pateikite formą dar kartą. Jei ir tada nepavyks, kreipkitės tiesiogiai į %1$s – kontaktiniai duomenys pateikti <a href="%2$s">rekvizituose</a>.',
     "wert:optional"      => "neprivaloma",
     "wert:erforderlich"  => "privaloma",

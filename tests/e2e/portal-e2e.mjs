@@ -112,7 +112,8 @@ try {
     await page.fill("textarea[name=case_description]", "Automatischer Test der Verschlüsselung, bitte ignorieren.");
     // Too fast: rejected, entries and time token stay, so the retry needs no fresh wait
     await absenden(page, "form.label-links button[type=submit]");
-    ok("Zu schnell gesendet: abgelehnt, Eingaben bleiben", !(await page.$(".token-container")) && await page.inputValue("input[name=case_title]") === titel, (await text()).slice(0, 300));
+    ok("Zu schnell gesendet: abgelehnt mit Wartezeit, Eingaben bleiben", !(await page.$(".token-container")) && (await text()).includes("Sekunden")
+        && await page.inputValue("input[name=case_title]") === titel, (await text()).slice(0, 300));
     await page.waitForTimeout(Math.max(0, geladen + FORMULAR_WARTEN - Date.now()));
     await absenden(page, "form.label-links button[type=submit]");
     const token = (await page.textContent(".token-container") || "").replace(/-/g, "");

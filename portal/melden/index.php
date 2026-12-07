@@ -38,7 +38,8 @@ function process_form_input(): bool {
 
     $abgelehnt = spam_formular_pruefen();
     if ($abgelehnt) {
-        echo warnkasten(t("spam_abgelehnt"));   // one text for every reason
+        // Only "too fast" gets its own text: a person who waits would otherwise retry into the nginx throttle
+        echo warnkasten($abgelehnt === "spam_zu_schnell" ? t("spam_zu_schnell", SPAM_MIN_SEKUNDEN) : t("spam_abgelehnt"));
         return false;
     }
     spam_sperre(true);

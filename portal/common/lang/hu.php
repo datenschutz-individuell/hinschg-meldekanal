@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Ezt a bejelentést már elküldte, ezért nem mentettük el újra.",
     "warnung_titel"      => "Figyelem",
     "spam_abgelehnt"     => "Bejelentését még nem mentettük. Kérjük, ellenőrizze adatait, és küldje el újra az űrlapot.",
+    "spam_zu_schnell"    => 'Adatait még nem mentettük. Kérjük, várjon %d másodpercet, majd küldje el újra az űrlapot.',
     "spam_drossel"       => 'Az elmúlt 15 percben már 3 bejelentés érkezett. Kérjük, hagyja nyitva ezt az oldalt, és 15 perc múlva küldje el újra az űrlapot. Ha akkor sem sikerül, forduljon közvetlenül a következőhöz: %1$s – az elérhetőségeket az <a href="%2$s">impresszumban</a> találja.',
     "wert:optional"      => "nem kötelező",
     "wert:erforderlich"  => "kötelező",

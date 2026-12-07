@@ -52,6 +52,7 @@ return [
     "neu_doppelt"        => "Šis ziņojums jau ir iesniegts, tāpēc tas netika saglabāts atkārtoti.",
     "warnung_titel"      => "Uzmanību",
     "spam_abgelehnt"     => "Jūsu ziņojums vēl nav saglabāts. Lūdzu, pārbaudiet savus datus un iesniedziet veidlapu vēlreiz.",
+    "spam_zu_schnell"    => 'Jūsu dati vēl nav saglabāti. Lūdzu, uzgaidiet %d sekundes un tad iesniedziet veidlapu vēlreiz.',
     "spam_drossel"       => 'Pēdējo 15 minūšu laikā jau saņemti 3 ziņojumi. Lūdzu, atstājiet šo lapu atvērtu un iesniedziet veidlapu vēlreiz pēc 15 minūtēm. Ja arī tad neizdodas, lūdzu, sazinieties tieši ar %1$s – kontaktinformācija ir <a href="%2$s">rekvizītos</a>.',
     "wert:optional"      => "nav obligāti",
     "wert:erforderlich"  => "obligāti",
