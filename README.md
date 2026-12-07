@@ -131,7 +131,7 @@ Das Portal kommt ohne CAPTCHA aus und speichert keine IP-Adressen; die Anonymit�
 - **Zeit-Token** (`common/spam-protection.php`): ein signierter Zeitstempel im Formular, gültig frühestens 5 Sekunden und spätestens 24 Stunden nach dem Aufruf. Den Schlüssel `<kunde>/.form-key` legt PHP selbst an.
 - **Köderfeld:** ein verstecktes Feld `kontrollfeld`, das nur Bots ausfüllen.
 - **Obergrenze:** höchstens drei neue Meldungen je Portal in 15 Minuten. Wer darüber liegt, erfährt das und wird gebeten, es später erneut zu versuchen oder sich über das Impressum an die Organisation zu wenden. Zählen und Anlegen laufen unter einer Sperre (`<kunde>/.report-lock`).
-- Abgelehnte Eingaben bleiben im Formular stehen.
+- Abgelehnte Eingaben bleiben im Formular stehen, mit ihrem Zeit-Token: Die Wartezeit beginnt nicht neu.
 
 Kommen Angriffe verteilt oder füllen sie die Obergrenze wiederholt, wäre der nächste Schritt ein selbst gehostetes Proof-of-Work wie ALTCHA – barrierefrei und ohne Drittanbieter. Ein Bild-CAPTCHA schlösse sehbehinderte Menschen aus.
 

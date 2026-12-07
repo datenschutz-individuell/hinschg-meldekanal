@@ -98,18 +98,22 @@ async function mail(an, muster) {
     return null;
 }
 const plus = tag => KONTO.replace("@", `+${tag}-${randomBytes(3).toString("hex")}@`);
+const FORMULAR_WARTEN = 5500;   // time token: SPAM_MIN_SEKUNDEN + 0.5 s
 
 async function totpEingeben(code) { await page.fill("input[name=code]", code); await absenden(page, "form button[type=submit]:not([name])"); }
 
 let id = null;   // test report, removed at the end: each one counts against the spam limit for 15 min
 try {
     // 1. Test report, encrypted for all active members incl. the fresh test access
-    await page.goto(`${URL}/melden/`);
+    await page.goto(`${URL}/melden/`); const geladen = Date.now();
     await page.selectOption("select[name=case_Recht]", "Datenschutz");
     const titel = new Date().toISOString().slice(0, 16);
     await page.fill("input[name=case_title]", titel);
     await page.fill("textarea[name=case_description]", "Automatischer Test der Verschlüsselung, bitte ignorieren.");
-    await page.waitForTimeout(5500);   // time token: no earlier than 5 s
+    // Too fast: rejected, entries and time token stay, so the retry needs no fresh wait
+    await absenden(page, "form.label-links button[type=submit]");
+    ok("Zu schnell gesendet: abgelehnt, Eingaben bleiben", !(await page.$(".token-container")) && await page.inputValue("input[name=case_title]") === titel, (await text()).slice(0, 300));
+    await page.waitForTimeout(Math.max(0, geladen + FORMULAR_WARTEN - Date.now()));
     await absenden(page, "form.label-links button[type=submit]");
     const token = (await page.textContent(".token-container") || "").replace(/-/g, "");
     ok("Meldung angelegt", token.length === 24, await text());
@@ -203,7 +207,7 @@ try {
         const fremd = await ctx.newPage();
         await fremd.goto(`${URL}/registrieren/`);
         await fremd.fill("input[name=login_email]", neu); await fremd.fill("input[name=login_pw]", NPW);
-        await fremd.waitForTimeout(5500);   // time token as for reports: no earlier than 5 s
+        await fremd.waitForTimeout(FORMULAR_WARTEN);
         await absenden(fremd, "form button[type=submit]");
         const link = await mail(neu, /https:\/\/[^"]+\/registrieren\/\?u=[0-9a-f]+&(?:amp;)?t=[A-Za-z0-9]+/g);
         ok("Bestätigungslink per Mail", !!link);

@@ -45,10 +45,22 @@ function spam_sperre(bool $an): void {
 }
 
 
-// Hidden fields for the report form.
+// Age in seconds of a genuine time token, null if forged or malformed.
+function spam_token_alter(string $token): ?int {
+    [$zeit, $mac] = array_pad(explode(".", $token, 2), 2, "");
+    if (!ctype_digit($zeit) || !hash_equals(hash_hmac("sha256", $zeit, spam_schluessel()), $mac)) return null;
+    return time() - (int)$zeit;
+}
+
+
+// Hidden fields for the report form. A rejected form keeps its genuine token, so the wait does not start over.
 function spam_felder(): string {
-    $zeit = time();
-    $token = "$zeit." . hash_hmac("sha256", (string)$zeit, spam_schluessel());
+    $token = (string)($_POST["formzeit"] ?? "");
+    $alter = spam_token_alter($token);
+    if ($alter === null || $alter > SPAM_MAX_SEKUNDEN) {
+        $zeit = time();
+        $token = "$zeit." . hash_hmac("sha256", (string)$zeit, spam_schluessel());
+    }
     return "<input type='hidden' name='formzeit' value='$token'>"
         . "<div class='spam-falle' aria-hidden='true'><label>Bitte leer lassen "
         . "<input type='text' name='" . SPAM_HONEYPOT . "' value='' tabindex='-1' autocomplete='off'></label></div>";
@@ -59,11 +71,9 @@ function spam_felder(): string {
 // "spam_zu_schnell" (genuine form sent back too fast, the sender may resubmit) or "spam_abgelehnt".
 function spam_formular_pruefen(): ?string {
     if (($_POST[SPAM_HONEYPOT] ?? "") !== "") return "spam_abgelehnt";
-    [$zeit, $mac] = array_pad(explode(".", (string)($_POST["formzeit"] ?? ""), 2), 2, "");
-    if (!ctype_digit($zeit) || !hash_equals(hash_hmac("sha256", $zeit, spam_schluessel()), $mac)) return "spam_abgelehnt";
-    $alter = time() - (int)$zeit;
+    $alter = spam_token_alter((string)($_POST["formzeit"] ?? ""));
+    if ($alter === null || $alter > SPAM_MAX_SEKUNDEN) return "spam_abgelehnt";
     if ($alter < SPAM_MIN_SEKUNDEN) return "spam_zu_schnell";
-    if ($alter > SPAM_MAX_SEKUNDEN) return "spam_abgelehnt";
     return null;
 }
 
