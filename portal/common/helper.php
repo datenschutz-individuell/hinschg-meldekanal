@@ -203,6 +203,16 @@ function illustriert(): bool {
     return setting("Illustrationen") !== "nein";
 }
 
+/** Hue in degrees of the customer brand from settings.json "Farbton"; tints dark mode instead of black (style.php). */
+function farbton(): int {
+    return is_numeric(setting("Farbton")) ? (int)setting("Farbton") % 360 : 220;
+}
+
+/** Version of the stylesheet URL (header.php): the output of style.php depends only on the file and the hue. */
+function stil_version(): string {
+    return filemtime(__DIR__ . "/style.php") . "-" . farbton();
+}
+
 // Own line icons, inline so CSS colours them; decorative only (aria-hidden).
 const SYMBOLE = [
     "melden"      => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.5-5A8 8 0 1 1 21 12z"/><path d="M12.5 8v4"/><path d="M12.5 15.5h.01"/>',

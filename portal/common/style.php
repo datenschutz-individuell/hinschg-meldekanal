@@ -5,8 +5,10 @@
  */
 include_once(__DIR__."/../common/helper.php");
 header("Content-type: text/css");
-// Hue (0–360) of the customer brand from settings.json "Farbton"; tints dark mode instead of black.
-$farbton = is_numeric(setting("Farbton")) ? (int)setting("Farbton") % 360 : 220;
+$farbton = farbton();   // kept as a variable: check-colors.php and derive-colors.php replace its echo below literally
+// Cached only if rendered for exactly the requested version; a day, not for good: until a deploy reloads php-fpm,
+// opcache may still run the old file under the new version
+header("Cache-Control: " . (($_GET["v"] ?? "") === stil_version() ? "public, max-age=86400" : "no-cache"));
 ?>
 /* Base design of all portals. Customer stylesheets (<portal>/style.css) override
    the variables below, mainly --farbe-hintergrund, --farbe-text, --farbe-link and the button colour. Class names
