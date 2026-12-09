@@ -49,7 +49,7 @@ Neue Versionen spielt derselbe Aufruf ohne Portalnamen ein. Er überschreibt nur
 | `Sicherheit` | Adresse einer Seite zum Melden von Sicherheitslücken, etwa `/security` (die Seite liefert der Webserver, nicht das Portal); leer: kein Link. Je Sprache als `Sicherheit_xx`, z. B. `/security#en`. |
 | `Aufsicht` | Zuständige Datenschutz-Aufsichtsbehörde für die Datenschutzhinweise: je Sprache ein Eintrag mit `Name`, `Link`, `Anschrift` (Zeilen), `Mail`, `Telefon`; `de` ist Pflicht und gilt für Sprachen ohne eigenen Eintrag. Ein Portal mit anderer zuständiger Behörde setzt `Aufsicht` selbst. |
 
-Das Install-Skript bricht ab, solange `Domain-Endung`, `Admin-Mail` oder `Aufsicht` fehlen oder ungültig sind (Umlaut-Domains als Punycode), die eigene `Domain` eines Portals keine gültige Absenderdomain ist, der Webserver-Benutzer die Datei nicht lesen kann oder `HINWEISE_WURZEL` in `/etc/hinweise-deadlines.env` fehlt oder nicht auf `<wurzel>` zeigt (steht es mehrfach darin, gilt wie bei systemd der letzte Eintrag). Die Units laufen als Benutzer `http`; heißt der Webserver-Benutzer anders, `User=` und `Group=` anpassen.
+Das Install-Skript bricht ab, solange `Domain-Endung`, `Admin-Mail` oder `Aufsicht` fehlen oder ungültig sind (Umlaut-Domains als Punycode), die eigene `Domain` eines Portals keine gültige Absenderdomain ist, sein `Farbton` keine Zahl von 0 bis 360 ist, die Betreiber-Einstellungen `Domain` oder `Farbton` setzen (beide gelten je Portal), der Webserver-Benutzer die Datei nicht lesen kann oder `HINWEISE_WURZEL` in `/etc/hinweise-deadlines.env` fehlt oder nicht auf `<wurzel>` zeigt (steht es mehrfach darin, gilt wie bei systemd der letzte Eintrag). Die Units laufen als Benutzer `http`; heißt der Webserver-Benutzer anders, `User=` und `Group=` anpassen.
 
 ### Andere Webserver (Caddy, Apache …)
 
@@ -157,7 +157,7 @@ Angezeigt wird das Logo höchstens 220 × 56 px groß. Die Content-Security-Poli
 
 ### Farben
 
-Ohne eigene Angaben gilt die Grundgestaltung aus `common/style.php`; im dunklen Modus tönt sie `Farbton` (0–360) aus `settings.json`. Eigene Farben stehen als CSS-Variablen in `portal/style.css` – alle Namen nennt die Vorlage `portal/template/style.css` –, je einmal für hell (`:root`) und dunkel (`@media (prefers-color-scheme: dark) { :root { … } }`). Ein `:root` ohne `@media` gilt in beiden Modi; wer nur hell setzt, ändert also auch dunkel.
+Ohne eigene Angaben gilt die Grundgestaltung aus `common/style.php`; im dunklen Modus tönt sie `Farbton` (0–360) aus der `settings.json` des Portals, nicht aus den Betreiber-Einstellungen. Eigene Farben stehen als CSS-Variablen in `portal/style.css` – alle Namen nennt die Vorlage `portal/template/style.css` –, je einmal für hell (`:root`) und dunkel (`@media (prefers-color-scheme: dark) { :root { … } }`). Ein `:root` ohne `@media` gilt in beiden Modi; wer nur hell setzt, ändert also auch dunkel.
 
 Die Flächen des Nachrichtenverlaufs und der Rand der Eingabefelder werden aus den übrigen Farben gemischt. Wer sie anders braucht, setzt `--farbe-chat-meldende`, `--farbe-chat-meldende-titel`, `--farbe-chat-meldende-titel-text`, `--farbe-chat-team`, `--farbe-chat-team-titel`, `--farbe-chat-team-titel-text` oder `--farbe-feld-rand` selbst – etwa eine dunkle Kopfzeilenschrift `#222` auf hellem Markenorange, wo weiße Schrift nur einen Kontrast von 2,1:1 erreichte.
 

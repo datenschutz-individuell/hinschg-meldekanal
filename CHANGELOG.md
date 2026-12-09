@@ -18,6 +18,7 @@ Ziel: Semantic Versioning nach https://semver.org/
 - Datenschutzhinweise zeigen bei Pflichtangaben (`Level: erforderlich`) den passenden Absatz
 - Neue Gestaltung: responsiv, hell/dunkel, Formulare und Nachrichtenverlauf als Karten; Farben je Kunde (style.css, Farbton), Silbentrennung ohne Trennung von Eigennamen
 - Browser speichert das Stylesheet einen Tag zwischen, bei neuer Fassung oder neuem Farbton lädt er es sofort neu
+- Einspielen prüft den `Farbton`: Zahl von 0 bis 360, nur je Portal, nicht in den Betreiber-Einstellungen
 - Mail-Adressen anklickbar, ohne Klartext im Quelltext
 - Fristen-Wächter: erinnert das Team an Eingangsbestätigung und Rückmeldung (§ 17 HinSchG), kündigt die Löschung (§ 11 Abs. 5 HinSchG) 30 Tage vorher mit Veto-Möglichkeit an, erinnert den Betreiber danach an die Löschung und verschickt die Löschbestätigung
 

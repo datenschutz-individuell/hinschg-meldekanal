@@ -295,6 +295,7 @@ function settings(): Array {
         $settings = load_json_from_file(PORTAL_DIR."/settings.json");
         // Operator settings for all portals: settings.json next to the portal folders, outside every web root
         $operator = is_file(dirname(KUNDE_DIR)."/settings.json") ? load_json_from_file(dirname(KUNDE_DIR)."/settings.json") : [];
+        unset($operator["Farbton"]);   // per portal only: check-colors.php checks the portal's settings.json
         // Customer settings override operator settings, which override the defaults (rule shared with the watcher)
         $_settings = einstellungen_zusammenfuehren($defaults, $operator, $settings, basename(KUNDE_DIR));
         // Without a domain suffix mails get an invalid sender and are rejected: say why
