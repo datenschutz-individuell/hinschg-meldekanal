@@ -29,7 +29,7 @@ header("Cache-Control: no-store");
     <meta name="color-scheme" content="light dark">
     <title><?=(lang() == STANDARDSPRACHE ? setting("Title") : setting("Title_".lang())) ?: t("title")?> – <?=setting("Firma")?></title>
 <?=sprach_kopf()?>
-    <link rel="stylesheet" href="/common/style.php?v=<?= filemtime(__DIR__."/style.php") ?>">
+    <link rel="stylesheet" href="/common/style.php?v=<?= stil_version() ?>">
 <?php if (setting("Style")) { ?>
     <link rel="stylesheet" href="<?=setting("Style")?>">
 <?php } ?>
