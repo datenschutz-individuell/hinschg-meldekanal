@@ -20,11 +20,16 @@ if ($argv[2] === "operator") {
     if (!is_string($s["Admin-Mail"] ?? null) || !filter_var($s["Admin-Mail"], FILTER_VALIDATE_EMAIL)) echo "Admin-Mail ";
     if (!is_string($s["Aufsicht"]["de"]["Name"] ?? null) || $s["Aufsicht"]["de"]["Name"] === "") echo "Aufsicht (de: Name) ";
     if (($s["Domain"] ?? "") !== "") echo "kein \"Domain\" (gälte für alle Portale) ";
+    // The brand hue belongs to each customer; check-colors.php reads only the portal's settings.json
+    if (($s["Farbton"] ?? "") !== "") echo "kein \"Farbton\" (gehört in die settings.json des Portals) ";
 } else {
     // Mandatory details for start page and privacy notice (Art. 13 GDPR); an own "Domain" must work as sender domain
     foreach (["Firma", "Team", "Anschrift", "DS-Mail"] as $f) if (empty($s[$f])) echo "$f ";
     $domain = $s["Domain"] ?? "";
     if (!is_string($domain) || ($domain !== "" && !absenderdomain_gueltig($domain))) echo "gültige Domain (ohne https://, Umlaute als Punycode) ";
+    // Otherwise the portal silently shows another hue than the brand colour (fallback 220, or out of range)
+    $farbton = $s["Farbton"] ?? "";
+    if ($farbton !== "" && !(is_numeric($farbton) && $farbton >= 0 && $farbton <= 360)) echo "gültiger Farbton (Zahl 0–360) ";
     // Other languages show only Persoenlich_<lang>, else the generic sentence: warn, do not block the deploy
     $sprachen = array_merge((array)($s["Sprachen"] ?? []), (array)($s["Sprachen_in_Pruefung"] ?? []));
     if (!empty($s["Persoenlich"])) foreach (array_unique(array_filter($sprachen, fn($l) => is_string($l) && $l !== "de")) as $l)

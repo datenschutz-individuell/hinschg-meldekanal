@@ -32,6 +32,8 @@ printf '{"Domain-Endung":".example.org","Admin-Mail":"a@example.org","Aufsicht":
 lauf; ok "ungültige Domain-Endung: Abbruch" '[ $? != 0 ] && grep -q "ungültig: Domain-Endung" "$T/aus"'
 printf '{"Domain-Endung":"meldestelle.example.org","Admin-Mail":"a@example.org","Aufsicht":{"de":{"Name":"Behörde"}},"Domain":"alle.example.org"}' > "$W/settings.json"
 lauf; ok "Domain in den Betreiber-Einstellungen: Abbruch" '[ $? != 0 ] && grep -q "gälte für alle Portale" "$T/aus"'
+printf '{"Domain-Endung":"meldestelle.example.org","Admin-Mail":"a@example.org","Aufsicht":{"de":{"Name":"Behörde"}},"Farbton":"30"}' > "$W/settings.json"
+lauf; ok "Farbton in den Betreiber-Einstellungen: Abbruch" '[ $? != 0 ] && grep -q "kein \"Farbton\"" "$T/aus"'
 printf '{"Domain-Endung":"meldestelle.example.org","Admin-Mail":"admin","Aufsicht":{"de":{"Name":"Behörde"}}}' > "$W/settings.json"
 lauf; ok "ungültige Admin-Mail: Abbruch" '[ $? != 0 ] && grep -q "ungültig: Admin-Mail" "$T/aus"'
 printf '{"Domain-Endung":"meldestelle.example.org","Admin-Mail":"a@example.org"}' > "$W/settings.json"
@@ -49,6 +51,8 @@ lauf neu; ok "mit emergency.pub: Portal aus der Vorlage mit PHP-Anmeldung" '[ $?
 rm -rf "$W/neu" "$W/emergency.pub"
 sed -i 's|^{|{"Domain":"https://firma.example",|' "$W/eposs/portal/settings.json"
 lauf; ok "eigene Domain des Portals ungültig: Abbruch" '[ $? != 0 ] && grep -q "fehlt: gültige Domain" "$T/aus"'
+sed -i -e 's|"Domain":"https://firma.example",||' -E -e 's|"Farbton": *"[^"]*"|"Farbton": "-30"|' "$W/eposs/portal/settings.json"
+lauf; ok "Farbton des Portals außerhalb 0–360: Abbruch" '[ $? != 0 ] && grep -q "gültiger Farbton" "$T/aus"'
 printf '{"Firma":"x"}' > "$W/eposs/portal/settings.json"
 lauf; ok "Pflichtfelder fehlen: Abbruch vor dem Einspielen" '[ $? != 0 ] && grep -q "fehlt: Team" "$T/aus"'
 exit $f

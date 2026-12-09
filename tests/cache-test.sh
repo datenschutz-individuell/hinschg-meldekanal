@@ -25,5 +25,8 @@ pruef "ohne v: no-cache" '[ "$(cc "")" = "no-cache" ]'
 echo '{"Farbton":[1]}' > "$K/settings.json"
 pruef "Farbton als Array: Seite läuft, Version mit 220" '[ "$(curl -s -o /dev/null -w "%{http_code}" $B/)" = 200 ] && curl -s $B/ | grep -q "style.php?v=[0-9]*-220\""'
 
+echo '{"Farbton":"30"}' > "$T/settings.json"; echo '{}' > "$K/settings.json"
+pruef "Farbton der Betreiber-Einstellungen gilt nicht" 'curl -s $B/ | grep -q "style.php?v=[0-9]*-220\""'
+
 echo "$ok ok, $fehler Fehler"
 [ "$fehler" -eq 0 ]
