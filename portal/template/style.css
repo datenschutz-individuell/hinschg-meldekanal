@@ -7,7 +7,7 @@
    Variablen: --farbe-hintergrund, --farbe-flaeche, --farbe-text, --farbe-text-leise, --farbe-rand,
    --farbe-akzent, --farbe-akzent-text, --farbe-link, --farbe-link-besucht, --farbe-ueberschrift;
    abgeleitet (nur bei Bedarf setzen): --farbe-chat-meldende[-titel[-text]], --farbe-chat-team[-titel[-text]],
-   --farbe-chat-rand, --farbe-feld-rand.
+   --farbe-feld-rand.
    Danach prüfen: php scripts/check-colors.php portal/common/style.php settings.json style.css (README: Farben)
 :root { }
 @media (prefers-color-scheme: dark) { :root { } }

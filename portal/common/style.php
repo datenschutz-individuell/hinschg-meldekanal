@@ -89,10 +89,10 @@ body {
 }
 #main-content { max-width:calc((var(--seitenbreite, calc(64ch + 2.5rem)) - 2.5rem) * 16 / 15 + 2.5rem);  /* check-fonts.php measures --seitenbreite per font for ~75 characters; 16/15 widens to 80 (WCAG 1.4.8 AAA limit) */ margin:0 auto; padding:1.5rem 1.25rem 1rem; }
 
-h1, h2, h3 { line-height:1.25; margin:0; overflow-wrap:break-word; color:var(--farbe-ueberschrift, inherit); font-family:var(--schrift-ueberschrift, inherit); }
-h1 { font-size:var(--groesse-h1, 1.75rem); font-weight:700; margin:0.25rem 0 1rem; letter-spacing:-0.01em; }
+h1, h2, h3 { line-height:1.25; margin:0; overflow-wrap:break-word; text-wrap:balance; color:var(--farbe-ueberschrift, inherit); font-family:var(--schrift-ueberschrift, inherit); }
+h1 { font-size:var(--groesse-h1, 1.75rem); margin:0.25rem 0 1rem; letter-spacing:-0.01em; }
 h2 { font-size:var(--groesse-h2, 1.15rem); font-weight:650; margin:1.75rem 0 0.5rem; }
-h3 { font-size:var(--groesse-h3, 1rem); font-weight:650; margin:1.25rem 0 0.25rem; }
+h3 { font-size:var(--groesse-h3, 1rem); font-weight:650; }
 p, .p-like { margin:0 0 1rem; }
 /* Hyphenation by lang attribute; "pretty" avoids a single word on the last line */
 p, li, .p-like { hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty;
@@ -100,7 +100,6 @@ p, li, .p-like { hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty;
     hyphenate-limit-chars:10 4 5; }
 /* Never hyphenate proper names: customer company, address, service provider (class set in common/text/) */
 .name, .eingerueckt { hyphens:manual; -webkit-hyphens:manual; }
-h1, h2, h3 { text-wrap:balance; }
 .p-like { display:block; }
 ul, ol { margin:0 0 1rem; padding-left:1.25rem; }
 span { overflow-wrap:break-word; }
@@ -111,9 +110,9 @@ a:hover { text-decoration-thickness:2px; }
 :focus-visible { outline:2px solid var(--farbe-akzent-linie); outline-offset:2px; border-radius:4px; }
 
 /* Header with logo */
-.logo { display:block; float:right; max-width:220px; max-height:56px; width:auto; height:auto; margin:0 0 1.25rem 1rem; }
+.logo { float:right; max-width:220px; max-height:56px; margin:0 0 1.25rem 1rem; }
 /* hidden mail address (helper.php): no href, hence own link styling; long addresses may wrap */
-a.mail { color:var(--farbe-link); text-decoration:underline; cursor:pointer; overflow-wrap:anywhere; }
+a.mail { text-decoration:underline; cursor:pointer; overflow-wrap:anywhere; }
 a.mail svg { vertical-align:-0.15em; }
 
 /* Form elements */
@@ -132,7 +131,7 @@ button {
     transition:filter 0.15s;
 }
 button:hover { filter:brightness(1.1); }
-button .symbol { width:1.2em; height:1.2em; flex:none; color:inherit; }   /* every button icon in the button's text colour */
+button .symbol { width:1.2em; height:1.2em; color:inherit; }   /* every button icon in the button's text colour */
 button:active { filter:brightness(0.95); }
 /* Final steps (invalidating the token) as secondary button, not like the main action */
 button[name=invalidate_token], button[name=confirmed_invalidate_token], button[name=vorgang_loeschen] { background:transparent; color:var(--farbe-fehler); border:1.5px solid var(--farbe-fehler); }
@@ -140,10 +139,10 @@ button[name=invalidate_token], button[name=confirmed_invalidate_token], button[n
 /* Label left, field right; stacked below 600px (see below) */
 form.label-links { background:var(--farbe-flaeche); border:1px solid var(--farbe-rand); border-radius:var(--radius); padding:1.25rem; }
 form.label-links + *, #webauthn-meldung:not(:empty) { margin-top:1rem; }   /* nothing sticks to the box (messages, links, next section) */
-form.label-links .anm-art { margin:0 0 1rem; font-weight:600; }
+form.label-links .anm-art { font-weight:600; }
 form.label-links .anm-art + button { margin-top:0; }
 .anm-oder { text-align:center; margin:0.75rem 0; color:var(--farbe-text-leise); }
-form.label-links label { display:flex; align-items:flex-start; gap:1rem; width:100%; margin-top:1.25rem; }   /* side by side: same as to the button */
+form.label-links label { display:flex; align-items:flex-start; gap:1rem; margin-top:1.25rem; }   /* side by side: same as to the button */
 form.label-links label:has([onkeyup]) + label { margin-top:1.75rem; }   /* room for the .hinweis-eingabe counter below */
 form.label-links label:first-of-type { margin-top:0; }
 form.label-links label > :first-child { flex:0 0 32%; padding-top:0.6rem; font-weight:600; }
@@ -162,7 +161,7 @@ p.unter-knopf { margin:0.75rem 0 0; }
 /* The two buttons on the start page */
 /* Side by side while every label fits on one line with its icon, else stacked (wrap decides on max-content) */
 .partner-button-container { display:flex; flex-wrap:wrap; gap:0.75rem; margin:0.75rem 0 0.5rem; }
-.partner-button-container > form { margin:0; flex:1 1 max-content; }
+.partner-button-container > form { flex:1 1 max-content; }
 .partner-button-container button { width:100%; }
 /* With script (js.php): equally wide columns while no label wraps, else equally wide rows */
 :is(.start-knoepfe, .knopfpaar).gleich { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); }
@@ -172,14 +171,13 @@ p.unter-knopf { margin:0.75rem 0 0; }
 .knopfpaar.gleich:not(.gestapelt) > .zurueck { order:-1; }   /* back on the left; stacked: forward stays on top */
 
 /* Notices, status */
-.font-normal  { font-style:normal; font-weight:normal; }
-.font-erfolg  { color:var(--farbe-erfolg); }
+.font-normal  { font-weight:normal; }
 .spam-falle   { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .font-fehler  { color:var(--farbe-fehler); }
 .warnkasten { margin:0 0 1.25rem; padding:0.6rem 0.9rem; border:2px solid var(--farbe-fehler); border-radius:var(--radius);
     background:color-mix(in srgb, var(--farbe-fehler) 8%, var(--farbe-hintergrund)); }
 .warnkasten-titel { display:flex; align-items:center; gap:0.4rem; margin:0 0 0.25rem; font-weight:700; color:var(--farbe-fehler); }
-.warnkasten-titel .symbol { width:1.25em; height:1.25em; flex:none; color:inherit; }
+.warnkasten-titel .symbol { width:1.25em; height:1.25em; color:inherit; }
 .warnkasten > p:last-child { margin:0; }
 label.loeschgrund { display:grid; gap:0.35rem; margin:0 0 1rem; font-weight:600; }
 label.loeschgrund select { font-weight:400; }
@@ -195,9 +193,8 @@ label.loeschgrund select { font-weight:400; }
 button.gefahr, button[name=sammel_ausfuehren] { background:var(--farbe-fehler); color:var(--farbe-hintergrund); border:1.5px solid var(--farbe-fehler); }
 /* Team list: pencil and bin as icon buttons */
 .meldung-container > .aktionen { display:flex; gap:0.5rem; justify-content:flex-end; align-items:center; }
-.aktionen form { margin:0; }
-.meldung-container .symbolknopf { display:inline-flex; align-items:center; justify-content:center; width:2.75rem; min-height:2.75rem; height:2.75rem; padding:0;
-    border:1.5px solid var(--farbe-akzent-linie); border-radius:var(--radius); background:transparent; color:var(--farbe-akzent-linie); }
+.meldung-container .symbolknopf { display:inline-flex; align-items:center; justify-content:center; width:2.75rem; min-height:2.75rem;
+    border:1.5px solid var(--farbe-akzent-linie); border-radius:var(--radius); color:var(--farbe-akzent-linie); }
 .symbolknopf .symbol { width:1.4rem; height:1.4rem; }
 .sammelliste { list-style:none; padding:0; }
 .sammelliste li { display:grid; grid-template-columns:1fr 21rem; gap:0.3rem 1rem; align-items:center; margin:0 0 0.9rem; hyphens:manual; -webkit-hyphens:manual; }
@@ -211,8 +208,7 @@ button.gefahr, button[name=sammel_ausfuehren] { background:var(--farbe-fehler); 
 .sammelmeta { color:var(--farbe-text-leise); font-size:0.85em; }
 .geraeteliste li { grid-template-columns:1fr auto; row-gap:0; }   /* name over date, button beside both */
 .geraeteliste li > form { grid-column:2; grid-row:1 / span 2; }
-.kontozeile { margin:3rem 0 0; }   /* apart from the content above, close to the footer */
-.kontozeile { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; }
+.kontozeile { margin:3rem 0 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; }   /* apart from the content above, close to the footer */
 .kontozeile > span { white-space:nowrap; }
 .kontozeile .konto-trenner { display:none; }
 .kontozeile:is(.eng, .enger) { justify-content:flex-start; gap:0; }
@@ -225,11 +221,9 @@ details.dse > summary { list-style:none; cursor:pointer; position:relative; padd
 details.dse > summary::-webkit-details-marker { display:none; }
 details.dse > summary::after { content:"+"; position:absolute; right:0.25rem; top:50%; transform:translateY(-50%); font-size:1.4em; line-height:1; color:var(--farbe-ueberschrift, inherit); }
 details.dse[open] > summary::after { content:"−"; }
-details.dse > summary > h3 { margin:0; }
 details.dse > summary:hover > h3, details.dse > summary:hover::after { color:var(--farbe-link); }
-details.dse > :last-child { margin-bottom:1rem; }
 h2 + details.dse { border-top:1px solid var(--farbe-rand); }
-#main-content :is(h2, h3) + p { margin-top:0.6rem; }   /* text must not stick to its heading */
+#main-content h2 + p { margin-top:0.6rem; }   /* text must not stick to its heading */
 h2.sammelgruppe { font-size:1.05em; margin:1.5rem 0 0.6rem; }
 button.zweitrangig { background:transparent; color:var(--farbe-link); border:1.5px solid currentColor; }
 form.sammel-start { margin:2rem 0 0; }
@@ -262,19 +256,17 @@ form.sammel-start { margin:2rem 0 0; }
 /* Utility classes */
 .eingerueckt   { margin-left:1.5rem; }
 .neue-zeile    { clear:both; }
-.label-rechts  { display:block; width:100%; }
+.label-rechts  { display:block; }
 .volle-breite  { width:100%; }
 .abstand       { margin-top:1rem; }
 .viel-abstand  { margin-top:1.5rem; }
-.centered      { text-align:center; }
 .pw-switch-button { float:right; width:fit-content!important; min-height:0; padding:0.2rem 0.6rem; margin:0!important; font-size:0.85rem; font-weight:500; }
 
 /* Case list under /team */
-.meldung-container { display:flex; flex-wrap:wrap; width:100%; background:var(--farbe-meldung); border:1px solid var(--farbe-rand); border-radius:var(--radius); overflow:hidden; margin-bottom:1rem; }
+.meldung-container { display:flex; flex-wrap:wrap; background:var(--farbe-meldung); border:1px solid var(--farbe-rand); border-radius:var(--radius); overflow:hidden; margin-bottom:1rem; }
 .meldung-container > :nth-child(3n + 1) { width:100%; padding:0.75rem 1rem; background:var(--farbe-meldung-titel); font-weight:600; }
 .meldung-container > :nth-child(3n + 2) { width:75%; padding:0.75rem 1rem; }
 .meldung-container > :nth-child(3n + 3) { width:25%; padding:0.5rem 1rem 0.5rem 0; margin:auto; }
-.meldung-container button { width:100%; }
 
 /* Conversation of a case */
 .chat-text { white-space:pre-wrap; overflow-wrap:break-word; margin:0; }
@@ -371,8 +363,6 @@ details.sprachmenue[open] summary::after { content:" ▴"; }
 details.sprachmenue ul { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); z-index:1; margin:0 0 0.25rem; padding:0.35rem 0; list-style:none;
     background:var(--farbe-flaeche); border:1px solid var(--farbe-rand); border-radius:0.375rem; box-shadow:0 2px 8px rgb(0 0 0 / 0.15); }
 details.sprachmenue li a { display:block; padding:0.3rem 0.9rem; white-space:nowrap; }
-/* Narrow: "Sprache:" hidden only visually (screen readers still read it), so the footer stays on one line */
-@media (max-width:30rem) { .schmal-aus { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } }
 
 /* Narrow screens */
 @media (max-width:600px) {
@@ -382,7 +372,6 @@ details.sprachmenue li a { display:block; padding:0.3rem 0.9rem; white-space:now
     #main-content { --rand:10px; padding:1rem var(--rand) 2px; }
     #main-content :is(form.label-links, .zugangskarte, .vertrauen, .warnkasten, .loeschhinweis, form.sammel-start, .meldung-container, .partner-button-container, .volle-breite):not(:is(form.label-links, .zugangskarte, .meldung-container) *) { margin-left:calc(2px - var(--rand)); margin-right:calc(2px - var(--rand)); }
     #main-content .volle-breite:not(:is(form.label-links, .zugangskarte, .meldung-container) *) { width:calc(100% + 2 * var(--rand) - 4px); }
-    .meldung-container { width:auto; }
     .schritte { grid-template-columns:1fr; margin-left:calc(2px - var(--rand)); margin-right:calc(2px - var(--rand)); }
     .schritt { padding:0.5rem calc(var(--rand) - 2px); }
     .warnkasten { padding-left:calc(var(--rand) - 4px); padding-right:calc(var(--rand) - 4px); }
@@ -390,13 +379,11 @@ details.sprachmenue li a { display:block; padding:0.3rem 0.9rem; white-space:now
     .token-container { margin:0 calc(2px - var(--rand)); padding-left:calc(var(--rand) - 4px); padding-right:calc(var(--rand) - 4px); }
     h1 { font-size:min(var(--groesse-h1, 1.75rem), 1.5rem); }
     .logo { max-width:160px; max-height:44px; }
-    .label-rechts { width:100%!important; float:none!important; }
     form.label-links { padding:1rem calc(var(--rand) - 3px); }   /* 2px margin + 1px border */
     /* Stacked, the label's line spacing widens the gap above it: less there, more before the button */
     form.label-links label { flex-direction:column; gap:0.35rem; margin-top:1rem; }
     form.label-links button, form.label-links .knopfpaar { margin-top:1.5rem; }
     form.label-links label > :first-child { flex:none; padding-top:0; }
-    form.label-links label > :nth-child(2) { width:100%; }
     .meldung-container > :nth-child(3n + 2), .meldung-container > :nth-child(3n + 3) { width:100%; padding:0.5rem calc(var(--rand) - 3px); }
     .chat-meldende-person { margin-right:1.5rem; }
     .chat-team { margin-left:1.5rem; }
