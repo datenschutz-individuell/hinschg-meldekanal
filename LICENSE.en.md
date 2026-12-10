@@ -50,7 +50,7 @@ A fork under b) does not entitle anyone to use the Software beyond sections 2 an
 
 ## 6 Contributions
 
-Anyone who submits a contribution (pull request, patch, translation or similar) grants the Rights Holder free of charge the non-exclusive right, unlimited in time and space, to use and modify the contribution and to sublicense it on any terms, including for a fee. The contributor warrants that they are entitled to do so.
+Anyone who submits a contribution (pull request, patch, translation or similar) grants the Rights Holder free of charge the non-exclusive, transferable right, unlimited in time and space, to use and modify the contribution and to sublicense it on any terms, including for a fee. The contributor warrants that they are entitled to do so.
 
 Anyone contributing substantial parts may agree further rights of use or distribution with the Rights Holder in writing on a case-by-case basis; there is no entitlement to this.
 

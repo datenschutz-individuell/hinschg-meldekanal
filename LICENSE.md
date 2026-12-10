@@ -50,7 +50,7 @@ Ein Fork nach b) berechtigt nicht zur Nutzung über Ziffer 2 und 3 hinaus.
 
 ## 6 Beiträge
 
-Wer einen Beitrag einreicht (Pull Request, Patch, Übersetzung o. Ä.), räumt dem Rechteinhaber unentgeltlich das einfache, zeitlich und räumlich unbeschränkte Recht ein, den Beitrag zu nutzen, zu ändern und unter beliebigen Bedingungen weiterzulizenzieren, auch gegen Entgelt. Der Beitragende versichert, dazu berechtigt zu sein.
+Wer einen Beitrag einreicht (Pull Request, Patch, Übersetzung o. Ä.), räumt dem Rechteinhaber unentgeltlich das einfache, übertragbare, zeitlich und räumlich unbeschränkte Recht ein, den Beitrag zu nutzen, zu ändern und unter beliebigen Bedingungen weiterzulizenzieren, auch gegen Entgelt. Der Beitragende versichert, dazu berechtigt zu sein.
 
 Wer erhebliche Teile beiträgt, kann mit dem Rechteinhaber im Einzelfall schriftlich weitergehende Nutzungs- oder Verbreitungsrechte vereinbaren; ein Anspruch darauf besteht nicht.
 
