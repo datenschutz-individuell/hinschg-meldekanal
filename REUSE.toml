@@ -28,7 +28,7 @@ SPDX-License-Identifier = "MIT"
 
 [[annotations]]
 # Speech bubble icon: own drawing (2023); the favicons are generated from it (realfavicongenerator.net).
-path = ["resources/Favicon/**", "portal/common/favicon.ico"]
+path = ["resources/Favicon/**", "portal/common/favicon.ico", "portal/common/apple-touch-icon.png"]
 precedence = "override"
 SPDX-FileCopyrightText = "2023 Olav Seyfarth"
 SPDX-License-Identifier = "LicenseRef-hinschg-meldekanal"
