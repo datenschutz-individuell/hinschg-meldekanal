@@ -1,6 +1,6 @@
 # Licence for hinschg-meldekanal
 
-Version 1.0 · © Olav Seyfarth (hereinafter “Rights Holder”) · Translation for convenience only; the [German version](LICENSE.md) is legally binding.
+Version 1.1 · © Olav Seyfarth (hereinafter “Rights Holder”) · Translation for convenience only; the [German version](LICENSE.md) is legally binding.
 
 This software is publicly visible, but it is not free software. It may only be used as this licence permits.
 
@@ -60,7 +60,7 @@ Third-party components are subject to their own licences (see `REUSE.toml` and `
 
 ## 8 Liability
 
-For use free of charge, the Rights Holder is liable only for intent and gross negligence and under the German Product Liability Act. For a paid licence, the licence agreement applies. The Software does not replace legal review. Whether a reporting channel operated with it meets the requirements of the HinSchG and the GDPR is for the Controller to assess.
+For use free of charge, the Rights Holder is liable only for intent and gross negligence, and without limitation for damage from injury to life, limb or health and for damage under the German Product Liability Act. For a paid licence, the licence agreement applies. The Software does not replace legal review. Whether a reporting channel operated with it meets the requirements of the HinSchG and the GDPR is for the Controller to assess.
 
 ## 9 Violations
 

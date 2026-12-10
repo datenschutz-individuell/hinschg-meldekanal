@@ -1,6 +1,6 @@
 # Lizenz für hinschg-meldekanal
 
-Fassung 1.0 · © Olav Seyfarth (im Folgenden „Rechteinhaber“) · [English translation](LICENSE.en.md) (unverbindlich; maßgeblich ist diese deutsche Fassung)
+Fassung 1.1 · © Olav Seyfarth (im Folgenden „Rechteinhaber“) · [English translation](LICENSE.en.md) (unverbindlich; maßgeblich ist diese deutsche Fassung)
 
 Diese Software ist öffentlich einsehbar, aber keine freie Software. Sie darf nur so genutzt werden, wie es diese Lizenz erlaubt.
 
@@ -60,7 +60,7 @@ Bestandteile Dritter stehen unter ihrer eigenen Lizenz (siehe `REUSE.toml` und `
 
 ## 8 Haftung
 
-Bei kostenfreier Nutzung haftet der Rechteinhaber nur für Vorsatz und grobe Fahrlässigkeit sowie nach dem Produkthaftungsgesetz. Bei einer kostenpflichtigen Lizenz gilt der Lizenzvertrag. Die Software ersetzt keine rechtliche Prüfung. Ob eine Meldestelle mit ihr den Anforderungen des HinSchG und der DSGVO genügt, prüft der Verantwortliche selbst.
+Bei kostenfreier Nutzung haftet der Rechteinhaber nur für Vorsatz und grobe Fahrlässigkeit sowie unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit und für Schäden nach dem Produkthaftungsgesetz. Bei einer kostenpflichtigen Lizenz gilt der Lizenzvertrag. Die Software ersetzt keine rechtliche Prüfung. Ob eine Meldestelle mit ihr den Anforderungen des HinSchG und der DSGVO genügt, prüft der Verantwortliche selbst.
 
 ## 9 Verstöße
 
