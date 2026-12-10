@@ -1,6 +1,6 @@
 # Lizenz für hinschg-meldekanal
 
-Fassung 1.0 · © Olav Seyfarth (im Folgenden „Rechteinhaber“) · [English translation](LICENSE.en.md) (unverbindlich; maßgeblich ist diese deutsche Fassung)
+Fassung 1.1 · © Olav Seyfarth (im Folgenden „Rechteinhaber“) · [English translation](LICENSE.en.md) (unverbindlich; maßgeblich ist diese deutsche Fassung)
 
 Diese Software ist öffentlich einsehbar, aber keine freie Software. Sie darf nur so genutzt werden, wie es diese Lizenz erlaubt.
 
@@ -50,7 +50,7 @@ Ein Fork nach b) berechtigt nicht zur Nutzung über Ziffer 2 und 3 hinaus.
 
 ## 6 Beiträge
 
-Wer einen Beitrag einreicht (Pull Request, Patch, Übersetzung o. Ä.), räumt dem Rechteinhaber unentgeltlich das einfache, zeitlich und räumlich unbeschränkte Recht ein, den Beitrag zu nutzen, zu ändern und unter beliebigen Bedingungen weiterzulizenzieren, auch gegen Entgelt. Der Beitragende versichert, dazu berechtigt zu sein.
+Wer einen Beitrag einreicht (Pull Request, Patch, Übersetzung o. Ä.), räumt dem Rechteinhaber unentgeltlich das einfache, übertragbare, zeitlich und räumlich unbeschränkte Recht ein, den Beitrag zu nutzen, zu ändern und unter beliebigen Bedingungen weiterzulizenzieren, auch gegen Entgelt. Der Beitragende versichert, dazu berechtigt zu sein.
 
 Wer erhebliche Teile beiträgt, kann mit dem Rechteinhaber im Einzelfall schriftlich weitergehende Nutzungs- oder Verbreitungsrechte vereinbaren; ein Anspruch darauf besteht nicht.
 
@@ -60,7 +60,7 @@ Bestandteile Dritter stehen unter ihrer eigenen Lizenz (siehe `REUSE.toml` und `
 
 ## 8 Haftung
 
-Bei kostenfreier Nutzung haftet der Rechteinhaber nur für Vorsatz und grobe Fahrlässigkeit sowie nach dem Produkthaftungsgesetz. Bei einer kostenpflichtigen Lizenz gilt der Lizenzvertrag. Die Software ersetzt keine rechtliche Prüfung. Ob eine Meldestelle mit ihr den Anforderungen des HinSchG und der DSGVO genügt, prüft der Verantwortliche selbst.
+Bei kostenfreier Nutzung haftet der Rechteinhaber nur für Vorsatz und grobe Fahrlässigkeit sowie unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit und für Schäden nach dem Produkthaftungsgesetz. Bei einer kostenpflichtigen Lizenz gilt der Lizenzvertrag. Die Software ersetzt keine rechtliche Prüfung. Ob eine Meldestelle mit ihr den Anforderungen des HinSchG und der DSGVO genügt, prüft der Verantwortliche selbst.
 
 ## 9 Verstöße
 

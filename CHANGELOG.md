@@ -2,7 +2,7 @@
 Ziel: Semantic Versioning nach https://semver.org/
 
 ## 0.6 – unveröffentlicht
-- Betreiber-Einstellungen für alle Portale (`<wurzel>/settings.json`), Beispiel-Installation `scripts/install-example.sh`, eigene Lizenz: frei für steuerbegünstigte gemeinnützige Körperschaften, sonst Lizenz je Verantwortlichem, keine Weitergabe (`LICENSE.md`, englisch `LICENSE.en.md`; REUSE, SBOM `sbom.cdx.json`)
+- Betreiber-Einstellungen für alle Portale (`<wurzel>/settings.json`), Beispiel-Installation `scripts/install-example.sh`, eigene Lizenz (Fassung 1.1): frei für steuerbegünstigte gemeinnützige Körperschaften, sonst Lizenz je Verantwortlichem, keine Weitergabe (`LICENSE.md`, englisch `LICENSE.en.md`; REUSE, SBOM `sbom.cdx.json`)
 - Schriftgrößen der Kunden-Webseite (Fließtext, h1–h3) werden übernommen; Schrift und Größen im Browser gemessen (`scripts/measure-website.mjs`)
 - Schrift der Kunden-Webseite: `scripts/check-fonts.php` übernimmt freie Schriften (Google Fonts) selbst ausgeliefert und meldet lizenzpflichtige zur Rückfrage
 - Nachrichtenverlauf als Chat: Parteifarben je Gesprächsseite (von der Kunden-Webseite), Symbole, Seitenbalken, Einrückung, „Start/Ende der Falldatei“; Schriftfarben per `scripts/derive-colors.php` berechnet
